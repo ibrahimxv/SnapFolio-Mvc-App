@@ -1,0 +1,901 @@
+﻿@model SnapFolio.ViewModels.HomeViewModel
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="background-elements">
+        <div class="bg-circle circle-1"></div>
+        <div class="bg-circle circle-2"></div>
+      </div>
+
+      <div class="hero-content">
+
+        <div class="container">
+          <div class="row align-items-center">
+
+            <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+              <div class="hero-text">
+                <h1>Snap<span class="accent-text">Folio</span></h1>
+                <h2>@Model.Profile?.FullName</h2>
+                <p class="lead">I'm a <span class="typed" data-typed-items="@Model.Profile?.Title"></span></p>
+                <p class=@Model.Profile?.Intro</p>
+
+                <div class="hero-actions">
+                  <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                  <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                </div>
+
+                <div class="social-links">
+                            @if (Model.Profile?.SocialLinks != null)
+                            {
+                                @foreach(var social in Model.Profile.SocialLinks)
+                                {
+                                    <a href="@social.Url" target="_blank"><i class="@social.Icon"></i></a>
+                                }
+                            }
+                        </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+              <div class="hero-visual">
+                <div class="profile-container">
+                  <div class="profile-background"></div>
+                            <img src="@Url.Content("~/" + Model.Profile?.ProfileImageUrl?.TrimStart('/'))" alt="@Model.Profile?.FullName" class="profile-image">
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </section><!-- /Hero Section -->
+<!-- About Section -->
+<section id="about" class="about section">
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+            <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+                <div class="profile-card">
+                    <div class="profile-header">
+                        <div class="profile-image">
+                            <img src="@Url.Content("~/" + Model.Profile?.ProfileImageUrl?.TrimStart('/'))"
+                                 alt="@Model.Profile?.FullName" class="img-fluid">
+                        </div>
+                        @if (Model.Profile?.IsAvailableForFreelance == true)
+                        {
+                            <div class="profile-badge" title="Freelance işlər üçün uyğundur">
+                                <i class="bi bi-check-circle-fill"></i>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="profile-content">
+                        <h3>@Model.Profile?.FullName</h3>
+                        <p class="profession">@Model.Profile?.Title?.Split(',').FirstOrDefault()</p>
+
+                        <div class="contact-links">
+                            @if (!string.IsNullOrEmpty(Model.Profile?.Email))
+                            {
+                                <a href="mailto:@Model.Profile.Email" class="contact-item">
+                                    <i class="bi bi-envelope"></i>
+                                    @Model.Profile.Email
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Profile?.Phone))
+                            {
+                                <a href="tel:@Model.Profile.Phone" class="contact-item">
+                                    <i class="bi bi-telephone"></i>
+                                    @Model.Profile.Phone
+                                </a>
+                            }
+                            @if (!string.IsNullOrEmpty(Model.Profile?.Location))
+                            {
+                                <a href="#" class="contact-item">
+                                    <i class="bi bi-geo-alt"></i>
+                                    @Model.Profile.Location
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+                <div class="about-content">
+                    <div class="section-header">
+                        <span class="badge-text">Haqqımda</span>
+                        <h2>@Model.Profile?.Intro</h2>
+                    </div>
+
+                    <div class="description">
+                        <p>@Model.Profile?.AboutText</p>
+                    </div>
+
+                    @if (Model.Counters != null && Model.Counters.Any())
+                    {
+                        <div class="stats-grid">
+                            @foreach (var counter in Model.Counters.Take(3))
+                            {
+                                <div class="stat-item">
+                                    <div class="stat-number">@(counter.Value)+</div>
+                                    <div class="stat-label">@counter.Title</div>
+                                </div>
+                            }
+                        </div>
+                    }
+
+                    <div class="details-grid">
+                        <div class="detail-row">
+                            <div class="detail-item">
+                                <span class="detail-label">İxtisas</span>
+                                <span class="detail-value">@Model.Profile?.Title?.Split(',').FirstOrDefault()</span>
+                            </div>
+                            @if (Model.Profile?.BirthDate != null)
+                            {
+                                <div class="detail-item">
+                                    <span class="detail-label">Doğum Tarixi</span>
+                                    <span class="detail-value">@Model.Profile.BirthDate.Value.ToString("dd.MM.yyyy")</span>
+                                </div>
+                            }
+                        </div>
+                        <div class="detail-row">
+                            @if (!string.IsNullOrEmpty(Model.Profile?.Website))
+                            {
+                                <div class="detail-item">
+                                    <span class="detail-label">Vebsayt</span>
+                                    <span class="detail-value">@Model.Profile.Website</span>
+                                </div>
+                            }
+                            <div class="detail-item">
+                                <span class="detail-label">Freelance</span>
+                                <span class="detail-value">@(Model.Profile?.IsAvailableForFreelance == true ? "Mövcuddur" : "Məşğuldur")</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="cta-section">
+                        <a href="#resume" class="btn btn-primary">
+                            <i class="bi bi-file-earmark-text"></i>
+                            CV-yə Bax
+                        </a>
+                        <a href="#contact" class="btn btn-outline">
+                            <i class="bi bi-chat-dots"></i>
+                            Əlaqə Saxla
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /About Section -->
+<!-- Stats Section -->
+@if (Model.Counters != null && Model.Counters.Any())
+{
+    <section id="stats" class="stats section light-background">
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="stats-wrapper">
+                        @{
+                            int delay = 150;
+                        }
+                        @foreach (var item in Model.Counters)
+                        {
+                            <div class="stats-item" data-aos="zoom-in" data-aos-delay="@delay">
+                                <div class="icon-wrapper">
+                                    <i class="@item.Icon"></i>
+                                </div>
+                                <span data-purecounter-start="0"
+                                      data-purecounter-end="@item.Value"
+                                      data-purecounter-duration="1"
+                                      class="purecounter"></span>
+                                <p>@item.Title</p>
+                            </div><!-- End Stats Item -->
+                            delay += 50;
+                        }
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </section><!-- /Stats Section -->
+}
+
+<!-- Skills Section -->
+@if (Model.Skills != null && Model.Skills.Any())
+{
+    <section id="skills" class="skills section">
+
+        <div class="container section-title" data-aos="fade-up">
+            <h2>Skills</h2>
+            <p>My technical knowledge and skills</p>
+        </div>
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+            <div class="row">
+                @{
+                    var half = (int)Math.Ceiling(Model.Skills.Count / 2.0);
+                    var leftSkills = Model.Skills.Take(half);
+                    var rightSkills = Model.Skills.Skip(half);
+                }
+
+                <div class="col-lg-6">
+                    <div class="skills-category" data-aos="fade-up" data-aos-delay="200">
+                        <div class="skills-animation">
+                            @foreach (var skill in leftSkills)
+                            {
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h4>@skill.Name</h4>
+                                        <span class="skill-percentage">@skill.Percentage%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="@skill.Percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="skills-category" data-aos="fade-up" data-aos-delay="300">
+                        <div class="skills-animation">
+                            @foreach (var skill in rightSkills)
+                            {
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between align-items-center">
+                                        <h4>@skill.Name</h4>
+                                        <span class="skill-percentage">@skill.Percentage%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="@skill.Percentage" aria-valuemin="0" aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </section>
+}
+
+<!-- Resume Section -->
+<section id="resume" class="resume section">
+
+    <!-- Section Title -->
+    <div class="container section-title" data-aos="fade-up">
+        <h2>Resume</h2>
+        <p>@Model.Profile?.Intro</p>
+    </div><!-- End Section Title -->
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+            <!-- Left column with summary and contact -->
+            <div class="col-lg-4">
+                <div class="resume-side" data-aos="fade-right" data-aos-delay="100">
+                    <div class="profile-img mb-4">
+                        <img src="@Url.Content("~/" + Model.Profile?.ProfileImageUrl?.TrimStart('/'))"
+                             alt="@Model.Profile?.FullName" class="img-fluid rounded">
+                    </div>
+
+                    <h3>Professional Summary</h3>
+                    <p>@Model.Profile?.AboutText</p>
+
+                    <h3 class="mt-4">Contact Information</h3>
+                    <ul class="contact-info list-unstyled">
+                        @if (!string.IsNullOrEmpty(Model.Profile?.Location))
+                        {
+                            <li><i class="bi bi-geo-alt"></i> @Model.Profile.Location</li>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Profile?.Email))
+                        {
+                            <li><i class="bi bi-envelope"></i> @Model.Profile.Email</li>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Profile?.Phone))
+                        {
+                            <li><i class="bi bi-phone"></i> @Model.Profile.Phone</li>
+                        }
+                        @if (!string.IsNullOrEmpty(Model.Profile?.Website))
+                        {
+                            <li><i class="bi bi-globe"></i> @Model.Profile.Website</li>
+                        }
+                    </ul>
+
+                    @if (Model.Skills != null && Model.Skills.Any())
+                    {
+                        <div class="skills-animation mt-4">
+                            <h3>Technical Skills</h3>
+                            @foreach (var skill in Model.Skills.Take(4))
+                            {
+                                <div class="skill-item">
+                                    <div class="d-flex justify-content-between">
+                                        <span>@skill.Name</span>
+                                        <span>@skill.Percentage%</span>
+                                    </div>
+                                    <div class="progress">
+                                        <div class="progress-bar" role="progressbar"
+                                             aria-valuenow="@skill.Percentage"
+                                             aria-valuemin="0"
+                                             aria-valuemax="100"></div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <!-- Right column with experience and education -->
+            <div class="col-lg-8 ps-4 ps-lg-5">
+                <!-- Experience Section -->
+                @if (Model.Experiences != null && Model.Experiences.Any())
+                {
+                    <div class="resume-section" data-aos="fade-up">
+                        <h3><i class="bi bi-briefcase me-2"></i>Professional Experience</h3>
+
+                        @foreach (var exp in Model.Experiences)
+                        {
+                            <div class="resume-item">
+                                <h4>@exp.Position</h4>
+                                <h5>@exp.StartDate.ToString("yyyy") - @(exp.EndDate.HasValue ? exp.EndDate.Value.ToString("yyyy") : "Present")</h5>
+                                <p class="company"><i class="bi bi-building"></i> @exp.Company</p>
+                                @if (!string.IsNullOrEmpty(exp.Description))
+                                {
+                                    <p>@exp.Description</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+
+                <!-- Education Section -->
+                @if (Model.Educations != null && Model.Educations.Any())
+                {
+                    <div class="resume-section" data-aos="fade-up" data-aos-delay="100">
+                        <h3><i class="bi bi-mortarboard me-2"></i>Education</h3>
+
+                        @foreach (var edu in Model.Educations)
+                        {
+                            <div class="resume-item">
+                                <h4>@edu.Degree</h4>
+                                <h5>@edu.StartDate.ToString("yyyy") - @(edu.EndDate.HasValue ? edu.EndDate.Value.ToString("yyyy") : "Present")</h5>
+                                <p class="company"><i class="bi bi-building"></i> @edu.Institution</p>
+                                @if (!string.IsNullOrEmpty(edu.Description))
+                                {
+                                    <p>@edu.Description</p>
+                                }
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+
+    </div>
+
+</section><!-- /Resume Section -->
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Portfolio</h2>
+        <p>Magnam dolores commodi suscipit. Necessitatibus eius consequatur ex aliquid fuga eum quidem. Sit sint consectetur velit. Quisquam quos quisquam cupiditate. Et nemo qui impedit suscipit alias ea. Quia fugiat sit in iste officiis commodi quidem hic quas.</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+
+          <div class="row">
+            <div class="col-lg-3 filter-sidebar">
+              <div class="filters-wrapper" data-aos="fade-right" data-aos-delay="150">
+                <ul class="portfolio-filters isotope-filters">
+                  <li data-filter="*" class="filter-active">All Projects</li>
+                  <li data-filter=".filter-photography">Photography</li>
+                  <li data-filter=".filter-design">Design</li>
+                  <li data-filter=".filter-automotive">Automotive</li>
+                  <li data-filter=".filter-nature">Nature</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="col-lg-9">
+              <div class="row gy-4 portfolio-container isotope-container" data-aos="fade-up" data-aos-delay="200">
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-photography">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-portrait-1.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Photography</span>
+                        <h4>Capturing Moments</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-portrait-1.webp" class="glightbox" title="Capturing Moments"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-design">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-2.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Web Design</span>
+                        <h4>Woodcraft Design</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-2.webp" class="glightbox" title="Woodcraft Design"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-automotive">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-portrait-2.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Automotive</span>
+                        <h4>Classic Beauty</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-portrait-2.webp" class="glightbox" title="Classic Beauty"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-nature">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-portrait-4.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Nature</span>
+                        <h4>Natural Growth</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-portrait-4.webp" class="glightbox" title="Natural Growth"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-photography">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-5.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Photography</span>
+                        <h4>Urban Stories</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-5.webp" class="glightbox" title="Urban Stories"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+                <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-design">
+                  <div class="portfolio-wrap">
+                    <img src="~/assets/img/portfolio/portfolio-6.webp" class="img-fluid" alt="Portfolio Image" loading="lazy">
+                    <div class="portfolio-info">
+                      <div class="content">
+                        <span class="category">Web Design</span>
+                        <h4>Digital Experience</h4>
+                        <div class="portfolio-links">
+                          <a href="~/assets/img/portfolio/portfolio-6.webp" class="glightbox" title="Digital Experience"><i class="bi bi-plus-lg"></i></a>
+                          <a href="#" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div><!-- End Portfolio Item -->
+
+              </div><!-- End Portfolio Container -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Portfolio Section -->
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Services</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="service-header">
+          <div class="row align-items-center">
+            <div class="col-lg-8 col-md-12">
+              <div class="service-intro">
+                <h2 class="service-heading">
+                  <div>Innovative business</div>
+                  <div><span>performance solutions</span></div>
+                </h2>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-12">
+              <div class="service-summary">
+                <p>
+                  We integrate forward-thinking strategies, creative approaches, and state-of-the-art technologies to deliver exceptional customer experiences that drive growth and engage target markets.
+                </p>
+                <a href="#services" class="service-btn">
+                  View All Services
+                  <i class="bi bi-arrow-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row justify-content-center">
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-palette"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Creative <span>branding</span>
+                </a>
+              </h3>
+              <p>
+                Nulla facilisi. Maecenas eget magna neque. Suspendisse potenti. Curabitur eleifend nisi non magna vulputate, vel condimentum libero tempus. Proin consectetur feugiat diam.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-gem"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Design <span>systems</span>
+                </a>
+              </h3>
+              <p>
+                Praesent euismod varius tellus, vel bibendum nunc interdum at. Donec vehicula diam vel metus venenatis convallis. Aliquam erat volutpat. Etiam viverra magna sit amet.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-megaphone"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Marketing <span>strategies</span>
+                </a>
+              </h3>
+              <p>
+                Vivamus tempor velit id magna dictum, sed fermentum nisi faucibus. Integer nec pretium sapien. Fusce tincidunt ligula et purus consequat, ac pellentesque nulla eleifend.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="100">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-code-slash"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Digital <span>platforms</span>
+                </a>
+              </h3>
+              <p>
+                Cras fermentum odio eu feugiat malesuada. Vestibulum ante ipsum primis in faucibus orci luctus et accumsan cursus. Morbi placerat nulla vel nunc viverra accumsan.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-graph-up"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Growth <span>acceleration</span>
+                </a>
+              </h3>
+              <p>
+                Aenean vel augue vel nisi bibendum posuere. Phasellus in lacus quis urna sodales dignissim. Duis aliquam libero eget risus facilisis. Quisque eget libero vel nisl fringilla.
+              </p>
+            </div>
+          </div>
+          <div class="col-lg-4 col-md-6" data-aos="fade-up" data-aos-delay="300">
+            <div class="service-card position-relative z-1">
+              <div class="service-icon">
+                <i class="bi bi-camera-video"></i>
+              </div>
+              <a href="#" class="card-action d-flex align-items-center justify-content-center rounded-circle">
+                <i class="bi bi-arrow-up-right"></i>
+              </a>
+              <h3>
+                <a href="#">
+                  Media <span>solutions</span>
+                </a>
+              </h3>
+              <p>
+                Etiam efficitur lacus in diam finibus, nec ultrices est sagittis. Maecenas elementum magna sed risus faucibus, nec commodo purus facilisis. Vestibulum accumsan magna.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Services Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section light-background">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Testimonials</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="testimonial-masonry">
+
+          <div class="testimonial-item" data-aos="fade-up">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Implementing innovative strategies has revolutionized our approach to market challenges and competitive positioning.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-f-7.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Rachel Bennett</h3>
+                  <span class="position">Strategy Director</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-item highlight" data-aos="fade-up" data-aos-delay="100">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Exceptional service delivery and innovative solutions have transformed our business operations, leading to remarkable growth and enhanced customer satisfaction across all touchpoints.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-m-7.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Daniel Morgan</h3>
+                  <span class="position">Chief Innovation Officer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="200">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Strategic partnership has enabled seamless digital transformation and operational excellence.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-f-8.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Emma Thompson</h3>
+                  <span class="position">Digital Lead</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="300">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Professional expertise and dedication have significantly improved our project delivery timelines and quality metrics.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-m-8.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Christopher Lee</h3>
+                  <span class="position">Technical Director</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-item highlight" data-aos="fade-up" data-aos-delay="400">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Collaborative approach and industry expertise have revolutionized our product development cycle, resulting in faster time-to-market and increased customer engagement levels.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-f-9.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Olivia Carter</h3>
+                  <span class="position">Product Manager</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testimonial-item" data-aos="fade-up" data-aos-delay="500">
+            <div class="testimonial-content">
+              <div class="quote-pattern">
+                <i class="bi bi-quote"></i>
+              </div>
+              <p>Innovative approach to user experience design has significantly enhanced our platform's engagement metrics and customer retention rates.</p>
+              <div class="client-info">
+                <div class="client-image">
+                  <img src="~/assets/img/person/person-m-13.webp" alt="Client">
+                </div>
+                <div class="client-details">
+                  <h3>Nathan Brooks</h3>
+                  <span class="position">UX Director</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact section">
+
+      <!-- Section Title -->
+      <div class="container section-title" data-aos="fade-up">
+        <h2>Contact</h2>
+        <p>Necessitatibus eius consequatur ex aliquid fuga eum quidem sint consectetur velit</p>
+      </div><!-- End Section Title -->
+
+      <div class="container">
+
+        <div class="row g-4 g-lg-5">
+          <div class="col-lg-5">
+            <div class="info-box">
+              <h3>Contact Info</h3>
+              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
+
+              <div class="info-item">
+                <div class="icon-box">
+                  <i class="bi bi-geo-alt"></i>
+                </div>
+                <div class="content">
+                  <h4>Our Location</h4>
+                  <p>A108 Adam Street</p>
+                  <p>New York, NY 535022</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="icon-box">
+                  <i class="bi bi-telephone"></i>
+                </div>
+                <div class="content">
+                  <h4>Phone Number</h4>
+                  <p>+1 5589 55488 55</p>
+                  <p>+1 6678 254445 41</p>
+                </div>
+              </div>
+
+              <div class="info-item">
+                <div class="icon-box">
+                  <i class="bi bi-envelope"></i>
+                </div>
+                <div class="content">
+                  <h4>Email Address</h4>
+                  <p>info@example.com</p>
+                  <p>contact@example.com</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7">
+            <div class="contact-form">
+              <h3>Get In Touch</h3>
+              <p>Praesent sapien massa, convallis a pellentesque nec, egestas non nisi. Vestibulum ante ipsum primis.</p>
+
+              <form action="#" method="post" class="php-email-form">
+                <div class="row gy-4">
+
+                  <div class="col-md-6">
+                    <input type="text" name="name" class="form-control" placeholder="Your Name" required="">
+                  </div>
+
+                  <div class="col-md-6 ">
+                    <input type="email" class="form-control" name="email" placeholder="Your Email" required="">
+                  </div>
+
+                  <div class="col-12">
+                    <input type="text" class="form-control" name="subject" placeholder="Subject" required="">
+                  </div>
+
+                  <div class="col-12">
+                    <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                  </div>
+
+                  <div class="col-12 text-center">
+                    <div class="loading">Loading</div>
+                    <div class="error-message"></div>
+                    <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                    <button type="submit" class="btn">Send Message</button>
+                  </div>
+
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Contact Section -->
