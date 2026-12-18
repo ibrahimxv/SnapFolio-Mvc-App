@@ -1,3 +1,6 @@
 <Solution>
+  <Project Path="SnapFolio.Application/SnapFolio.Application.csproj" />
+  <Project Path="SnapFolio.Domain/SnapFolio.Domain.csproj" />
+  <Project Path="SnapFolio.Infrastructure/SnapFolio.Infrastructure.csproj" />
   <Project Path="SnapFolio/SnapFolio.csproj" />
 </Solution>

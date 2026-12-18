@@ -1,0 +1,47 @@
+@model ProjectDto
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="portfolio-details section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Title</h2>
+        <p>@Model.CategoryName</p>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4 align-items-center">
+            <div class="col-lg-7">
+                @{
+                    var rawImg = Model.ImageUrl?.Trim() ?? string.Empty;
+                    var imgSrc = rawImg.StartsWith("http", StringComparison.OrdinalIgnoreCase)
+                        ? rawImg
+                        : Url.Content("~/" + rawImg.TrimStart('/'));
+                    var fallbackImg = Url.Content("~/assets/img/portfolio/portfolio-2.webp");
+                }
+                <img src="@imgSrc" onerror="this.onerror=null;this.src='@fallbackImg';" alt="@Model.Title" class="img-fluid rounded" />
+            </div>
+            <div class="col-lg-5">
+                <div class="portfolio-info p-4 rounded border">
+                    <h3>Project Information</h3>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><strong>Category:</strong> @Model.CategoryName</li>
+                        @if (!string.IsNullOrEmpty(Model.ProjectUrl))
+                        {
+                            <li class="mb-2">
+                                <strong>Project URL:</strong>
+                                <a href="@Model.ProjectUrl" target="_blank" rel="noopener noreferrer">@Model.ProjectUrl</a>
+                            </li>
+                        }
+                    </ul>
+                    <p>@Model.Description</p>
+                    <a asp-controller="Home" asp-action="Index" asp-fragment="portfolio" class="btn btn-outline-light mt-3">
+                        <i class="bi bi-arrow-left"></i> Back to Portfolio
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

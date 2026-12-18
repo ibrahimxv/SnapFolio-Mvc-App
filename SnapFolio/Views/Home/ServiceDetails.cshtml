@@ -1,0 +1,35 @@
+@model ServiceDto
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<section class="service-details section">
+    <div class="container section-title" data-aos="fade-up">
+        <h2>@Model.Title</h2>
+        <p>Service Overview</p>
+    </div>
+
+    <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="p-4 rounded border">
+                    <div class="mb-3 fs-1">
+                        <i class="@Model.Icon"></i>
+                    </div>
+                    <h3>@Model.Title</h3>
+                    <p class="mt-3">@Model.Description</p>
+                    <div class="mt-4 d-flex gap-2">
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="services" class="btn btn-outline-light">
+                            <i class="bi bi-arrow-left"></i> Back to Services
+                        </a>
+                        <a asp-controller="Home" asp-action="Index" asp-fragment="contact" class="btn btn-primary">
+                            Request This Service
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+

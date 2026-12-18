@@ -1,64 +1,84 @@
+using System.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using SnapFolio.Data;
+using SnapFolio.Application.DTOs;
+using SnapFolio.Application.Interfaces;
 using SnapFolio.ViewModels;
 
 namespace SnapFolio.Controllers;
 
 public class HomeController : Controller
 {
-    private readonly AppDbContext _context;
+    private readonly IHomeService _homeService;
+    private readonly IContactService _contactService;
 
-    public HomeController(AppDbContext context)
+    public HomeController(IHomeService homeService, IContactService contactService)
     {
-        _context = context;
+        _homeService = homeService;
+        _contactService = contactService;
     }
 
-    public async Task<IActionResult> Index()
+    [HttpGet]
+    public async Task<IActionResult> Index(CancellationToken cancellationToken)
     {
-        var model = new HomeViewModel
+        var dto = await _homeService.GetHomeDataAsync(cancellationToken);
+        return View(HomeViewModel.FromDto(dto));
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Contact([Bind(Prefix = "ContactForm")] ContactFormViewModel contactForm, CancellationToken cancellationToken)
+    {
+        if (!ModelState.IsValid)
         {
-            Profile = await _context.Profiles
-                .AsNoTracking()
-                .Include(x => x.SocialLinks)
-                .FirstOrDefaultAsync(),
+            var dto = await _homeService.GetHomeDataAsync(cancellationToken);
+            return View(nameof(Index), HomeViewModel.FromDto(dto, contactForm));
+        }
 
-            Experiences = await _context.Experiences
-                .AsNoTracking()
-                .OrderByDescending(x => x.StartDate)
-                .ToListAsync(),
+        await _contactService.SendMessageAsync(
+            new ContactMessageCreateDto(
+                contactForm.Name,
+                contactForm.Email,
+                contactForm.Subject,
+                contactForm.Message),
+            cancellationToken);
 
-            Educations = await _context.Educations
-                .AsNoTracking()
-                .OrderByDescending(x => x.StartDate)
-                .ToListAsync(),
+        TempData["ContactSuccess"] = "Mesajınız uğurla göndərildi!";
+        return RedirectToAction(nameof(Index), null, "contact");
+    }
 
-            Skills = await _context.Skills
-                .AsNoTracking()
-                .ToListAsync(),
+    [HttpGet]
+    public async Task<IActionResult> ProjectDetails(Guid id, CancellationToken cancellationToken)
+    {
+        var project = await _homeService.GetProjectByIdAsync(id, cancellationToken);
+        if (project is null)
+        {
+            return NotFound();
+        }
 
-            ProjectCategories = await _context.ProjectCategories
-                .AsNoTracking()
-                .ToListAsync(),
+        return View(project);
+    }
 
-            Projects = await _context.Projects
-                .AsNoTracking()
-                .Include(x => x.ProjectCategory)
-                .ToListAsync(),
+    [HttpGet]
+    public async Task<IActionResult> ServiceDetails(Guid id, CancellationToken cancellationToken)
+    {
+        var service = await _homeService.GetServiceByIdAsync(id, cancellationToken);
+        if (service is null)
+        {
+            return NotFound();
+        }
 
-            Services = await _context.Services
-                .AsNoTracking()
-                .ToListAsync(),
+        return View(service);
+    }
 
-            Testimonials = await _context.Testimonials
-                .AsNoTracking()
-                .ToListAsync(),
+    [HttpGet]
+    public IActionResult Privacy()
+    {
+        return View();
+    }
 
-            Counters = await _context.Counters
-                .AsNoTracking()
-                .ToListAsync()
-        };
-
-        return View(model);
+    [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
+    public IActionResult Error()
+    {
+        return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
     }
 }

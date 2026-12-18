@@ -1,0 +1,32 @@
+@model ProfileDto?
+
+<header id="header" class="header dark-background d-flex flex-column justify-content-center">
+    <i class="header-toggle d-xl-none bi bi-list"></i>
+
+    <div class="header-container d-flex flex-column align-items-start">
+        <nav id="navmenu" class="navmenu">
+            <ul>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="hero" class="active"><i class="bi bi-house navicon"></i>Home</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="about"><i class="bi bi-person navicon"></i> About</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="portfolio"><i class="bi bi-images navicon"></i> Portfolio</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="services"><i class="bi bi-hdd-stack navicon"></i> Services</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="testimonials"><i class="bi bi-chat-quote navicon"></i> Testimonials</a></li>
+                <li><a asp-controller="Home" asp-action="Index" asp-fragment="contact"><i class="bi bi-envelope navicon"></i> Contact</a></li>
+            </ul>
+        </nav>
+
+        @if (Model?.SocialLinks != null && Model.SocialLinks.Any())
+        {
+            <div class="social-links text-center">
+                @foreach (var social in Model.SocialLinks)
+                {
+                    <a href="@social.Url" target="_blank" rel="noopener noreferrer" title="@social.Platform">
+                        <i class="@social.Icon"></i>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</header>
+
